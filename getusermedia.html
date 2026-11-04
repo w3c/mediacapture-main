@@ -789,26 +789,36 @@ interface MediaStream : EventTarget {
         the application by reading the {{MediaStreamTrack/muted}} attribute and listening
         to the associated events {{mute}} and {{unmute}}. The reasons for a
         {{MediaStreamTrack}} to be muted are defined by its <a>source</a>.</p>
-        <p>For camera and microphone sources, the reasons to [=source/muted|mute=] are
+        <p>For camera, microphone and display sources, the reasons to [=source/muted|mute=] are
         [=implementation-defined=]. This allows user agents to implement privacy
         mitigations in situations like:
         the user pushing a physical mute button on the microphone, the user
         closing a laptop lid with an embedded camera, the user toggling a
         control in the operating system, the user clicking a mute button in the
         [=User Agent=] chrome, the [=User Agent=] (on behalf of the user) mutes, etc.</p>
+        <p>Whenever the [=User Agent=] initiates such an [=implementation-defined=] muted state change, it MUST
+        [=set a source's muted state|set the muted state=] of the source to the state desired by the user.</p>
         <p>On some operating systems, microphone access may
         get stolen from the [=User Agent=] when another application with higher-audio priority gets access to it,
         for instance in case of an incoming phone call on mobile OS. The [=User Agent=] SHOULD provide
         this information to the web application through {{MediaStreamTrack/muted}} and
         its associated events.</p>
 
-        <p>Whenever the [=User Agent=] initiates such an [= implementation-defined=]
-        change for camera or microphone sources, it MUST queue a
-        task, using the user interaction task source, to [=MediaStreamTrack/set a track's muted
-        state=] to the state desired by the user.</p>
-        <div class="note">This does not apply to [=source|sources=] defined in
-        other specifications. Other specifications need to define their own steps
-        to [=MediaStreamTrack/set a track's muted state=] if desired.</div>
+        <p>To <dfn class="export" id="set-source-muted">set a source's muted state</dfn>,
+          given a capture <var>source</var> and a boolean <var>newState</var>,
+          the [=User Agent=] MUST run the following steps:</p>
+        <ol class="algorithm">
+          <li>
+            <p>Set <var>source</var> to be [=source/muted=] if <var>newState</var> is <code>true</code>,
+            and not [=source/muted=] otherwise.</p>
+          </li>
+          <li>
+            <p>For each {{MediaStreamTrack}} <var>track</var> whose {{MediaStreamTrack/[[Source]]}} is <var>source</var>,
+            [=queue a task=] using the [=user interaction task source=] on <var>track</var>'s [=relevant global object=]
+            to [=MediaStreamTrack/set a track's muted state=] of <var>track</var> to <var>newState</var>.</p>
+          </li>
+        </ol>
+
         <p>To <dfn class="export abstract-op" data-dfn-for="MediaStreamTrack" 
         id="set-track-muted">set a track's muted state</dfn> to
         <var>newState</var>, the [=User Agent=] MUST run the following steps:</p>
@@ -3470,6 +3480,95 @@ interface MediaDevices : EventTarget {
          </li>
         </ol>
         <p class="note">This algorithm covers all capture tracks, including microphone, camera and display.</p>
+
+        <p>To <dfn class="export abstract-op"
+        id="set-capture-muted-state">set the capture muted state</dfn>
+        given a {{Document}} <var>document</var>, a
+        <var>kind</var> that is either "camera", "microphone" or "display", a boolean
+        <var>mutedState</var> and an optional {{DOMString}} <var>deviceId</var>,
+        the [=User Agent=] MUST run the following steps:</p>
+        <ol class="algorithm">
+          <li>
+            <p>Assert: <var>document</var> is [=allowed to use=] the feature
+            identified by the "microphone" permission name if <var>kind</var>
+            is "microphone", by the "camera" permission name if
+            <var>kind</var> is "camera", or by the "display-capture"
+            permission name if <var>kind</var> is "display".</p>
+          </li>
+          <li>
+            <p>Let <var>device</var> be undefined.</p>
+          </li>
+          <li>
+            <p>If <var>deviceId</var> is given, set <var>device</var> to the
+            device of type <var>kind</var> whose
+            {{MediaDeviceInfo/deviceId}} exposed to <var>document</var> is
+            equal to <var>deviceId</var>.</p>
+            <p class="note">The {{MediaDeviceInfo/deviceId}} can differ from
+            one document to another, for instance in third party
+            [=child navigables=]. It is therefore resolved to a device using
+            <var>document</var> before any other document is considered.</p>
+          </li>
+          <li>
+            <p>Let <var>traversable</var> be <var>document</var>'s
+            [=node navigable=]'s [=navigable/top-level traversable=].</p>
+          </li>
+          <li>
+            <p>Let <var>navigables</var> be <var>traversable</var>'s
+            [=navigable/active document=]'s
+            [=Document/inclusive descendant navigables=]. This includes
+            navigables whether or not they are [=same origin=] with
+            <var>traversable</var>.</p>
+          </li>
+          <li>
+            <p>For each <var>navigable</var> in <var>navigables</var>,
+            run the following steps:</p>
+            <ol>
+              <li>
+                <p>Let <var>document</var> be <var>navigable</var>'s [=navigable/active document=].</p>
+              </li>
+              <li>
+                <p>[=Queue a global task=] on the [=user interaction task source=] given
+                <var>document</var>'s [=relevant global object=] to run the following steps:</p>
+                <ol>
+                  <li>
+                    <p>Let <var>mediaDevices</var> be <var>document</var>'s [=relevant global object=]'s
+                    [=associated `MediaDevices`=].</p>
+                  </li>
+                  <li>
+                    <p>For each <var>source</var> in
+                    <var>mediaDevices</var>.{{MediaDevices/[[mediaStreamTrackSources]]}},
+                    run the following steps:</p>
+                    <ol>
+                      <li>
+                        <p>If <var>source</var> is [=source/stopped=], [=iteration/continue=].</p>
+                      </li>
+                      <li>
+                        <p>If <var>kind</var> is "camera" and <var>source</var> is
+                        not a camera source, <var>kind</var> is "microphone"
+                        and <var>source</var> is not a microphone source, or
+                        <var>kind</var> is "display" and <var>source</var> is not
+                        a display source, [=iteration/continue=].</p>
+                      </li>
+                      <li>
+                        <p>If <var>device</var> is not undefined and <var>source</var>'s
+                        device is not <var>device</var>,
+                        [=iteration/continue=].</p>
+                      </li>
+                      <li>
+                        <p>If <var>mutedState</var> is <code>false</code>, <var>source</var> is [=source/muted=],
+                          and the [=User Agent=] determines that <var>source</var> cannot be [=source/muted|unmuted=],
+                          [=iteration/continue=].</p>
+                      </li>
+                      <li>
+                        <p>[=Set a source's muted state|Set the muted state=] of <var>source</var> to <var>mutedState</var>.</p>
+                      </li>
+                    </ol>
+                  </li>
+                </ol>
+              </li>
+            </ol>
+          </li>
+        </ol>
       </section>
     </section>
     <section>
