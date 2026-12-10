@@ -1321,7 +1321,7 @@ interface MediaStreamTrack : EventTarget {
             <ol>
               <li><p>If <var>track</var>.{{MediaStreamTrack/[[ReadyState]]}} is {{MediaStreamTrackState/"ended"}}, abort these steps.</p></li>
               <li><p>If <var>track</var>.{{MediaStreamTrack/[[Source]]}} is [=source/stopped=]
-              (for instance, because the context that created the source went away after the transfer steps were run),
+              (for instance, because the global object that created the source went away after the transfer steps were run),
               <a href="#ends-nostop">end</a> <var>track</var> and abort these steps.</p></li>
               <li><p>[=MediaStreamTrack/Set a track's muted state=] of <var>track</var> to <code>true</code>
               if <var>track</var>.{{MediaStreamTrack/[[Source]]}} is [= source/muted =], and to <code>false</code> otherwise.</p></li>
