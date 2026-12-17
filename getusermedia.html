@@ -3647,8 +3647,10 @@ interface InputDeviceInfo : MediaDeviceInfo {
               would have been obtained by calling
               {{MediaStreamTrack/getCapabilities()}} on the first
               {{MediaStreamTrack}} of this type in a
-              {{MediaStream}} returned by
-              <code>getUserMedia({deviceId: <i>id</i>})</code> where <var>id</var>
+              {{MediaStream}} obtained by calling
+              <code>getUserMedia({audio: {deviceId: {exact: <i>id</i>}}})</code> for an audio input or
+              <code>getUserMedia({video: {deviceId: {exact: <i>id</i>}}})</code> for a video input,
+              where <var>id</var>
               is the value of the {{MediaDeviceInfo/deviceId}} attribute of this
               {{MediaDeviceInfo}}.</p>
               <p>If no access has been granted to any local devices and this
