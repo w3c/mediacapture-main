@@ -3858,13 +3858,17 @@ interface DeviceChangeEvent : Event {
                   <p>If <var>requestedMediaTypes</var> contains "audio" and
                     <var>document</var> is not [=allowed to use=] the
                     feature identified by the "microphone" permission name,
-                    jump to the step labeled <em>Permission Failure</em> below.</p>
+                    return a promise <a>rejected</a> with a {{DOMException}} object
+                    whose {{DOMException/name}} attribute has the value
+                    {{"NotAllowedError"}}.</p>
                 </li>
                 <li>
                   <p>If <var>requestedMediaTypes</var> contains "video" and
                     <var>document</var> is not [=allowed to use=] the
                     feature identified by the "camera" permission name,
-                    jump to the step labeled <em>Permission Failure</em> below.</p>
+                    return a promise <a>rejected</a> with a {{DOMException}} object
+                    whose {{DOMException/name}} attribute has the value
+                    {{"NotAllowedError"}}.</p>
                 </li>
                 <li>
                   <p>Let <var>mediaDevices</var> be [=this=].</p>
