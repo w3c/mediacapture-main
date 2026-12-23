@@ -3300,7 +3300,8 @@ interface MediaDevices : EventTarget {
           </li>
           <li>
             <p>If <var>device</var> belongs to the same physical
-            device as a device already represented for <var>document</var>,
+            device as a device already represented for <var>mediaDevices</var>'s
+            [=relevant global object=]'s [=associated `Document`=],
             initialize <var>deviceInfo</var>.{{MediaDeviceInfo/groupId}} to the
             {{MediaDeviceInfo/groupId}} value of the existing {{MediaDeviceInfo}} object.
             Otherwise, let <var>deviceInfo</var>.{{MediaDeviceInfo/groupId}} be a
