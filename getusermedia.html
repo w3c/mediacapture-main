@@ -2340,7 +2340,7 @@ interface MediaStreamTrackEvent : Event {
     source from its local video camera. The source's width and height settings
     are 800 pixels and 600 pixels, respectively. Three
     {{MediaStream}} objects on the home client contain tracks
-    that use this same <{{MediaStreamTrack/deviceId}}. The three media streams
+    that use this same {{MediaTrackSettings/deviceId}}. The three media streams
     are connected to three different sinks: a <code>&lt;[^video^]&gt;</code>
     element (A), another <code>&lt;[^video^]&gt;</code> element (B), and a peer
     connection (C). The peer connection is streaming the source video to a
@@ -2389,7 +2389,7 @@ interface MediaStreamTrackEvent : Event {
     source is also unconstrained, such that the exact source dimensions are
     flexible as far as the application is concerned. Two
     {{MediaStream}} objects contain tracks with the same
-    {{MediaStreamTrack/deviceId}}, and those {{MediaStream}}s
+    {{MediaTrackSettings/deviceId}}, and those {{MediaStream}}s
     are connected to two different <code>&lt;[^video^]&gt;</code> element sinks A
     and B. Sink A has been sized to <code>width="1920"</code> and
     <code>height="1200"</code> and is displaying the source's video content
