@@ -3002,6 +3002,10 @@ interface OverconstrainedError : DOMException {
           <var>deviceList</var>.</p>
         </li>
         <li>
+          <p>Set <var>mediaDevices</var>.{{MediaDevices/[[storedDeviceList]]}} to
+          <var>deviceList</var>.</p>
+        </li>
+        <li>
           <p>If the {{MediaDeviceInfo}} objects in <var>newExposedDevices</var>
           match those in <var>lastExposedDevices</var> and have the same order,
           then abort these steps.</p>
@@ -3011,10 +3015,6 @@ interface OverconstrainedError : DOMException {
             [=allowed to use=] {{MediaDevices/enumerateDevices}} to enumerate
             devices of a particular {{MediaDeviceKind}}.</p>
           </div>
-        </li>
-        <li>
-          <p>Set <var>mediaDevices</var>.{{MediaDevices/[[storedDeviceList]]}} to
-          <var>deviceList</var>.</p>
         </li>
         <li>
           <p>Queue a task that [= fire an event | fires an event=] named {{devicechange}},
