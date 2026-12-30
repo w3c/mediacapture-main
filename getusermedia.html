@@ -1106,7 +1106,7 @@ interface MediaStreamTrack : EventTarget {
               </dd>
               <dt><dfn>getCapabilities</dfn></dt>
               <dd>
-                <p>Returns the capabilites of the source that this
+                <p>Returns the capabilities of the source that this
                 {{MediaStreamTrack}}, the <a>constrainable
                 object</a>, represents.</p>
                 <p>See <a href="#constrainable-interface">ConstrainablePattern
@@ -2877,7 +2877,7 @@ interface OverconstrainedError : DOMException {
       <ol class="algorithm">
         <li>
           <p>Let <var>mediaDevices</var> be a new {{MediaDevices}} object in <var>realm</var>,
-          initalized with the following internal slots:</p>
+          initialized with the following internal slots:</p>
           <ul data-dfn-for="MediaDevices">
             <li>
               <p><dfn>[[\devicesLiveMap]]</dfn>,
@@ -5190,7 +5190,7 @@ try {
       camera and microphone from a previous visit, with requirements on
       dimensions and a preference for stereo, to be applied once granted, and to
       help find suitable replacements in case the requested devices are no
-      longer available (or in some user agents, overriden by the user).</p>
+      longer available (or in some user agents, overridden by the user).</p>
       <pre class="example">
 try {
   const stream = await navigator.mediaDevices.getUserMedia({
