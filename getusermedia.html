@@ -300,7 +300,7 @@
       have any tracks or only has tracks that are [= MediaStreamTrack/ended =]
       is <dfn data-dfn-for="stream" id="stream-inactive">inactive</dfn>.</p>
       <p>A {{MediaStream}} object is said to be <dfn data-dfn-for=stream id=
-      "stream-audible" data-dfn-for=stream>audible</dfn> when it has at least one
+      "stream-audible">audible</dfn> when it has at least one
       {{MediaStreamTrack}} whose {{MediaStreamTrack/[[Kind]]}} is <a>"audio"</a>
       that has not [=MediaStreamTrack/ended=]. A {{MediaStream}} that does not have any
       audio tracks or only has audio tracks that are [=MediaStreamTrack/ended=] is
@@ -316,7 +316,7 @@
       run the following steps:</p>
       <ol class=algorithm>
         <li>
-          <p>If <var>track</var> is already in <var>stream's</var> [=track set=], then abort these steps.</p>
+          <p>If <var>track</var> is already in <var>stream</var>'s [=track set=], then abort these steps.</p>
         </li>
         <li>
           <p>Add <var>track</var> to <var>stream</var>'s [=track set=].</p>
@@ -331,7 +331,7 @@
       run the following steps:</p>
       <ol class=algorithm>
         <li>
-          <p>If <var>track</var> is not in <var>stream's</var> [=track set=], then abort these steps.</p>
+          <p>If <var>track</var> is not in <var>stream</var>'s [=track set=], then abort these steps.</p>
         </li>
         <li>
           <p>[=set/Remove=] <var>track</var> from <var>stream</var>'s [=track set=].</p>
